@@ -225,9 +225,6 @@ Workflow автоматически запускается при push
 
 ## Ссылки на проверки Pull Request
 
-После публикации проекта на GitHub необходимо
-добавить реальные ссылки:
-
 1. Запуск CI с ошибкой из-за теста: https://github.com/SonyaKamaldinova/L-W-Python/actions/runs/51364696327
 
 2. Запуск CI с ошибкой из-за Ruff: 
