@@ -228,8 +228,6 @@ Workflow автоматически запускается при push
 После публикации проекта на GitHub необходимо
 добавить реальные ссылки:
 
-1. Первый запуск CI с ошибкой:
-   [https://github.com/SonyaKamaldinova/L-W-Python/actions/runs/51364696327]
+1. Запуск CI с ошибкой из-за теста: https://github.com/SonyaKamaldinova/L-W-Python/actions/runs/51364696327
 
-2. Повторный запуск CI после исправления:
-   []
+2. Запуск CI с ошибкой из-за Ruff: 
