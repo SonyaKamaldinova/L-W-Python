@@ -35,7 +35,11 @@ def load_rooms(config_path: str | Path) -> set[str]:
 
     rooms = data.get("rooms")
 
-    if (not isinstance(rooms, list) or not rooms or any(not isinstance(room, str) or not room for room in rooms) or len(rooms) != len(set(rooms))):
+    if (not isinstance(rooms, list)
+            or not rooms
+            or any(not isinstance(room, str)
+            or not room for room in rooms)
+            or len(rooms) != len(set(rooms))):
         raise RuntimeError('"rooms" must be a non-empty list of unique strings.')
 
     return set(rooms)
@@ -84,7 +88,8 @@ class BookingService:
         return sorted(self._active_bookings.keys())
 
     def get_active_bookings(self) -> tuple[Booking, ...]:
-        return tuple(self._active_bookings[key] for key in sorted(self._active_bookings))
+        return tuple(self._active_bookings[key]
+                     for key in sorted(self._active_bookings))
 
     def is_id_used(self, booking_id: str) -> bool:
         return booking_id in self._used_ids
