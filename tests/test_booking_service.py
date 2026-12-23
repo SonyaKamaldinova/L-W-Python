@@ -98,3 +98,7 @@ def test_different_rooms_can_be_booked_simultaneously():
     service.create_booking("b1", "A", 10, 12)
     service.create_booking("b2", "B", 10, 12)
     assert service.get_active_ids() == ["b1", "b2"]
+
+
+def test_ci_failure_example():
+    assert 1 == 2
