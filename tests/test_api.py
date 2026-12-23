@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+
 from app import create_app
 
 
@@ -66,7 +67,11 @@ def test_overlap(client):
 
 def test_duplicate_id(client):
     client.post("/bookings", json=booking())
-    response = client.post("/bookings", json=booking(booking_id="b1", room="C", start=12, end=10))
+    response = client.post("/bookings",
+                           json=booking(booking_id="b1",
+                                        room="C",
+                                        start=12,
+                                        end=10))
     assert response.status_code == 409
     assert response.json() == {"detail": "duplicate_id"}
     assert client.get("/state").json() == {"active_ids": ["b1"]}
@@ -86,7 +91,10 @@ def test_cancel_not_active(client):
 
 
 def test_rejected_id_remains_available(client):
-    rejected = client.post("/bookings", json=booking(booking_id="reusable", start=12, end=12))
+    rejected = client.post("/bookings",
+                           json=booking(booking_id="reusable",
+                                        start=12,
+                                        end=12))
     assert rejected.status_code == 422
     accepted = client.post("/bookings", json=booking(booking_id="reusable"))
     assert accepted.status_code == 201
@@ -109,14 +117,19 @@ def test_missing_required_field(client):
 
 
 def test_malformed_json(client):
-    response = client.post("/bookings", content='{"id":"b1","room":', headers={"Content-Type": "application/json"})
+    response = client.post("/bookings",
+                           content='{"id":"b1","room":',
+                           headers={"Content-Type": "application/json"})
     assert response.status_code == 422
     assert isinstance(response.json()["detail"], list)
 
 
 def test_state_ids_are_sorted(client):
     for booking_id, start in (("z", 1), ("a", 3), ("m", 5)):
-        response = client.post("/bookings", json=booking(booking_id=booking_id, start=start, end=start + 1))
+        response = client.post("/bookings",
+                               json=booking(booking_id=booking_id,
+                                            start=start,
+                                            end=start + 1))
         assert response.status_code == 201
 
     assert client.get("/state").json() == {"active_ids": ["a", "m", "z"]}
