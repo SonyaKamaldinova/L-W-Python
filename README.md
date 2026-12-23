@@ -227,4 +227,4 @@ Workflow автоматически запускается при push
 
 1. Запуск CI с ошибкой из-за теста: https://github.com/SonyaKamaldinova/L-W-Python/actions/runs/51364696327
 
-2. Запуск CI с ошибкой из-за Ruff: 
+2. Запуск CI с ошибкой из-за Ruff: https://github.com/SonyaKamaldinova/L-W-Python/actions/runs/51368133157
