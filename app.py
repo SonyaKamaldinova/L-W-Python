@@ -4,7 +4,11 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException, Response
 from pydantic import BaseModel, ConfigDict, Field
 
-from booking_service import (BookingError, BookingService, load_rooms,)
+from booking_service import (
+    BookingError,
+    BookingService,
+    load_rooms,
+)
 
 
 class BookingRequest(BaseModel):
@@ -27,15 +31,21 @@ def create_app(config_path: str | Path | None = None,) -> FastAPI:
 
     rooms = load_rooms(selected_path)
     service = BookingService(rooms)
-    app = FastAPI(title="Meeting Rooms Booking Service", description="Variant 2: Meeting room for two.", version="1.0.0")
+    app = FastAPI(title="Meeting Rooms Booking Service",
+                  description="Variant 2: Meeting room for two.",
+                  version="1.0.0")
     app.state.booking_service = service
 
     @app.post("/bookings", status_code=201)
     def create_booking(request: BookingRequest,) -> dict[str, str]:
         try:
-            booking_id = service.create_booking(booking_id=request.id, room=request.room, start=request.start, end=request.end)
+            booking_id = service.create_booking(booking_id=request.id,
+                                                room=request.room,
+                                                start=request.start,
+                                                end=request.end)
         except BookingError as error:
-            raise HTTPException(status_code=error.status_code, detail=error.code) from error
+            raise HTTPException(status_code=error.status_code,
+                                detail=error.code) from error
 
         return {"id": booking_id}
 
@@ -44,7 +54,8 @@ def create_app(config_path: str | Path | None = None,) -> FastAPI:
         try:
             service.cancel_booking(booking_id)
         except BookingError as error:
-            raise HTTPException(status_code=error.status_code, detail=error.code) from error
+            raise HTTPException(status_code=error.status_code,
+                                detail=error.code) from error
 
         return Response(status_code=204)
 
