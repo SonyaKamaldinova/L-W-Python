@@ -50,7 +50,7 @@ class BookingService:
         self._active_bookings: dict[str, Booking] = {}
         self._used_ids: set[str] = set()
 
-    def create_booking(self, booking_id: str, room: str, start: int, end: int,) -> str:
+    def create_booking(self, booking_id: str, room: str, start: int, end: int) -> str:
         if booking_id in self._used_ids:
             raise BookingError(409, "duplicate_id")
 
@@ -69,7 +69,7 @@ class BookingService:
             if overlaps:
                 raise BookingError(409, "overlap")
 
-        booking = Booking(id=booking_id, room=room, start=start, end=end,)
+        booking = Booking(id=booking_id, room=room, start=start, end=end)
         self._active_bookings[booking_id] = booking
         self._used_ids.add(booking_id)
         return booking_id
