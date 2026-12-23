@@ -23,11 +23,7 @@ def create_app(config_path: str | Path | None = None,) -> FastAPI:
         selected_path = Path(os.environ["APP_CONFIG"])
 
     else:
-        selected_path = (
-            Path(__file__).parent
-            / "examples"
-            / "config.json"
-        )
+        selected_path = (Path(__file__).parent / "examples" / "config.json")
 
     rooms = load_rooms(selected_path)
     service = BookingService(rooms)
