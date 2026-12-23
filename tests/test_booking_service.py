@@ -1,4 +1,5 @@
 import pytest
+
 from booking_service import BookingError, BookingService
 
 
